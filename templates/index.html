@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>ListExpert - Upload CSV MMN</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { background: #f4f8fd; font-family: 'Segoe UI', Arial, sans-serif; margin:0;}
+        .center { max-width:420px; margin:64px auto; padding:36px 32px; background:#fff; border-radius:16px; box-shadow:0 4px 26px #1769aa22;}
+        h1 { text-align:center; color:#1769aa; margin-bottom:14px;}
+        .subtitle {text-align:center; color:#42506d; margin-bottom:22px; font-size:1.04em;}
+        #drop-area {
+            border:2px dashed #1769aa;
+            border-radius:10px;
+            padding: 42px 24px;
+            text-align:center;
+            background:#eaf3fc;
+            transition: background 0.2s;
+        }
+        #drop-area.dragover { background: #c7e4ff; }
+        #fileElem { display:none; }
+        #file-label {cursor:pointer;background:#1769aa;color:#fff;padding:14px 30px;border-radius:7px; font-size:1em;}
+        #file-list { margin-top:20px; color:#444; font-size:0.99em;}
+        button {
+            background: #1769aa; color: #fff; border: none; padding: 13px 36px; border-radius: 7px; font-size: 1.08em;
+            cursor:pointer; margin-top:26px; box-shadow:0 2px 8px #7ba6d060; transition: background .2s;
+        }
+        button:hover { background:#12426d; }
+        .footer {text-align:center; margin-top:40px; color: #999; font-size:0.9em;}
+    </style>
+</head>
+<body>
+    <div class="center">
+        <h1>ListExpert</h1>
+        <div class="subtitle">
+            Faça o upload dos arquivos <b>.docx</b> (arraste ou clique) para gerar um CSV único de contatos e franquias sem duplicidade.
+        </div>
+        <div id="drop-area">
+            <form id="upload-form" method="POST" enctype="multipart/form-data">
+                <input type="file" id="fileElem" name="files[]" multiple accept=".docx">
+                <label id="file-label" for="fileElem">Selecionar arquivos</label>
+                <div id="file-list">Nenhum arquivo selecionado</div>
+                <button type="submit">Gerar CSV & Baixar ZIP</button>
+            </form>
+        </div>
+        <div class="footer">
+            © 2025 ListExpert | Desenvolvido para extração de listas com facilidade<br>
+            Projetado por Pablo Oliveira
+        </div>
+    </div>
+    <script>
+        let dropArea = document.getElementById('drop-area');
+        let fileInput = document.getElementById('fileElem');
+        let fileListDiv = document.getElementById('file-list');
+        let fileLabel = document.getElementById('file-label');
+
+        dropArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropArea.classList.add('dragover');
+        });
+        dropArea.addEventListener('dragleave', () => {
+            dropArea.classList.remove('dragover');
+        });
+        dropArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropArea.classList.remove('dragover');
+            let files = e.dataTransfer.files;
+            fileInput.files = files;
+            updateFileList(files);
+        });
+
+        fileLabel.onclick = () => fileInput.click();
+
+        fileInput.onchange = () => updateFileList(fileInput.files);
+
+        function updateFileList(files) {
+            if(!files.length) {
+                fileListDiv.innerHTML = "Nenhum arquivo selecionado";
+                return;
+            }
+            let s = "";
+            for (let i=0; i<files.length; i++) {
+                s += `<div style="margin-bottom:2px;">${files[i].name}</div>`;
+            }
+            fileListDiv.innerHTML = s;
+        }
+    </script>
+</body>
+</html>

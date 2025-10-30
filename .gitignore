@@ -1,0 +1,7 @@
+.env
+*.pyc
+uploads/
+contatos_csvs/
+__pycache__/
+*.db
+*.zip
